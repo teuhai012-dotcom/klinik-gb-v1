@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Griya Bromo - Layanan Medis Modern & Terpercaya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandGreen: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            950: '#022c22',
+                        },
+                        brandBlue: {
+                            600: '#1d4ed8',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                        },
+                        brandGold: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .page-view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .page-view.active {
+            display: block;
+            opacity: 1;
+        }
+        .nav-link.active-nav {
+            color: #16a34a !important;
+            border-bottom: 2px solid #16a34a;
+        }
+    </style>
+</head>
+<body class="text-slate-800 bg-emerald-50/20 flex flex-col min-h-screen">
+
+    <!-- Top Info Bar -->
+    <div class="bg-brandGreen-950 text-white py-2 px-6 text-xs md:text-sm">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fas fa-map-marker-alt text-brandGold-500 mr-2"></i>Klojen, Kota Malang</span>
+                <span class="hidden md:inline">|</span>
+                <span><i class="fas fa-clock text-brandGold-500 mr-2"></i>Poli KIA & Lab Buka Sesuai Jadwal</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="bg-brandGreen-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">Faskes Tingkat I BPJS</span>
+                <a href="tel:0341335957" class="hover:text-brandGold-400 transition font-mono"><i class="fas fa-phone-alt mr-1"></i>(0341) 335957</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('menu')" class="flex items-center gap-3 group text-left focus:outline-none">
+                <div class="w-10 h-10 bg-brandGreen-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md group-hover:scale-105 transition-transform">
+                    <img src ="Logo Klinik.jfif"></i>
+                </div>
+                <div>
+                    <span class="text-lg font-extrabold text-brandGreen-950 tracking-tight block">Klinik Griya Bromo</span>
+                    <span class="text-[10px] text-slate-500 uppercase tracking-widest block -mt-1 font-bold">Terpadu & Terpercaya</span>
+                </div>
+            </button>
+            
+            <!-- Desktop Nav Links -->
+            <div class="hidden lg:flex space-x-6 text-xs font-bold uppercase tracking-wider text-slate-600">
+                <button onclick="navigateTo('menu')" class="nav-link px-2 py-1 hover:text-brandGreen-600 transition focus:outline-none active-nav" id="btn-nav-menu">Menu</button>
+                <button onclick="navigateTo('layanan')" class="nav-link px-2 py-1 hover:text-brandGreen-600 transition focus:outline-none" id="btn-nav-layanan">Layanan</button>
+                <button onclick="navigateTo('prolanis')" class="nav-link px-2 py-1 hover:text-brandGreen-600 transition focus:outline-none" id="btn-nav-prolanis">Prolanis</button>
+                <button onclick="navigateTo('profil')" class="nav-link px-2 py-1 hover:text-brandGreen-600 transition focus:outline-none" id="btn-nav-profil">Profil</button>
+                <button onclick="navigateTo('registrasi')" class="nav-link px-2 py-1 hover:text-brandGreen-600 transition focus:outline-none" id="btn-nav-registrasi">Registrasi</button>
+                <button onclick="navigateTo('tim dokter')" class="nav-link px-2 py-1 hover:text-brandGreen-600 transition focus:outline-none" id="btn-nav-team">Tim Dokter</button>
+                <button onclick="navigateTo('jadwal')" class="nav-link px-2 py-1 hover:text-brandGreen-600 transition focus:outline-none" id="btn-nav-jadwal">Jadwal</button>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button onclick="toggleMobileMenu()" class="lg:hidden text-slate-700 hover:text-brandGreen-600 focus:outline-none text-2xl">
+                <i class="fas fa-bars" id="menu-icon"></i>
+            </button>
+
+            <!-- Call Action -->
+            <a href="tel:0341335957" class="hidden xl:inline-flex items-center gap-2 bg-brandGreen-600 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-lg shadow-brandGreen-200 hover:bg-brandGreen-700 hover:shadow-xl hover:shadow-brandGreen-300 transition-all">
+                <i class="fas fa-phone-alt"></i> Hubungi Klinik
+            </a>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-6 py-4 space-y-3 shadow-lg">
+            <button onclick="navigateTo('Menu'); toggleMobileMenu();" class="block w-full text-left text-sm font-bold uppercase py-2 text-slate-700 hover:text-brandGreen-600 transition">Menu</button>
+            <button onclick="navigateTo('Layanan'); toggleMobileMenu();" class="block w-full text-left text-sm font-bold uppercase py-2 text-slate-700 hover:text-brandGreen-600 transition">Layanan</button>
+            <button onclick="navigateTo('Prolanis'); toggleMobileMenu();" class="block w-full text-left text-sm font-bold uppercase py-2 text-slate-700 hover:text-brandGreen-600 transition">Prolanis</button>
+            <button onclick="navigateTo('profil'); toggleMobileMenu();" class="block w-full text-left text-sm font-bold uppercase py-2 text-slate-700 hover:text-brandGreen-600 transition">Profil</button>
+            <button onclick="navigateTo('Registrasi'); toggleMobileMenu();" class="block w-full text-left text-sm font-bold uppercase py-2 text-slate-700 hover:text-brandGreen-600 transition">Registration</button>
+            <button onclick="navigateTo('Tim Dokter'); toggleMobileMenu();" class="block w-full text-left text-sm font-bold uppercase py-2 text-slate-700 hover:text-brandGreen-600 transition">Medical Team</button>
+            <button onclick="navigateTo('Jadwal'); toggleMobileMenu();" class="block w-full text-left text-sm font-bold uppercase py-2 text-slate-700 hover:text-brandGreen-600 transition">Jadwal</button>
+            <div class="pt-4 border-t border-slate-100 flex gap-4">
+                <a href="tel:0341335957" class="flex-1 text-center bg-brandGreen-600 text-white py-2 rounded-xl text-xs font-bold shadow">
+                    <i class="fas fa-phone-alt mr-2"></i>Telepon
+                </a>
+                <a href="https://wa.me/62341335957" class="flex-1 text-center bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold shadow">
+                    <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN VIEWS CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ================= PAGE 1: MENU ================= -->
+        <section id="page-menu" class="page-view active">
+            <!-- Hero Banner Section (Style matched with uploaded reference) -->
+            <div class="relative bg-gradient-to-br from-emerald-50/40 via-white to-sky-50/30 pt-10 pb-20 lg:py-24 overflow-hidden border-b border-slate-100">
+                <div class="container mx-auto px-6">
+                    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+                        
+                        <!-- Left Info Column -->
+                        <div class="w-full lg:w-1/2 text-left z-10">
+                            <!-- Certified Badge -->
+                            <div class="inline-flex items-center gap-2 bg-emerald-100/60 border border-emerald-200/80 text-brandGreen-700 px-4 py-1.5 rounded-full text-xs font-extrabold mb-6 tracking-wide shadow-sm uppercase">
+                                <i class="fas fa-shield-halved text-emerald-600"></i> Certified Healthcare Facility
+                            </div>
+                            
+                            <!-- Subtitle in Gold/Yellow -->
+                            <h2 class="text-brandGold-600 font-extrabold text-lg lg:text-xl tracking-wide mb-3 uppercase flex items-center gap-2">
+                                <span class="h-[2px] w-8 bg-brandGold-500 rounded"></span> Selamat Datang
+                            </h2>
+                            
+                            <!-- Main Title (Matches exact image text structure) -->
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-tight mb-6">
+                                Layanan Medis<br>
+                                <span class="text-brandGreen-600">Terpadu</span> & 
+                                <span class="text-brandBlue-600">Terpercaya</span>
+                            </h1>
+                            
+                            <p class="text-sm sm:text-base text-slate-600 mb-8 max-w-lg leading-relaxed">
+                                Klinik Griya Bromo memberikan pelayanan kesehatan secara lengkap dan terpadu. Dimana seluruh layanan ini Kami berikan dengan dedikasi tinggi dan sepenuh hati untuk menjaga kesehatan Anda dan keluarga tercinta.
+                            </p>
+                            
+                            <!-- Hero CTAs (Styled like the Purple/Blue outline in image) -->
+                             <div class="flex flex-wrap gap-4 items-center">
+                                <button onclick="navigateTo('layanan')" class="px-8 py-3.5 bg-brandBlue-700 hover:bg-brandBlue-800 text-white rounded-xl font-bold shadow-lg shadow-blue-200 transition-all transform hover:-translate-y-0.5 text-sm uppercase tracking-wider">
+                                    Eksplor Layanan
+                                </button>
+                                <button onclick="navigateTo('profil')" class="px-8 py-3.5 border-2 border-brandGreen-600 hover:bg-brandGreen-50 text-brandGreen-700 rounded-xl font-bold transition-all flex items-center gap-2 text-sm uppercase tracking-wider">
+                                    <i class="fas fa-info-circle text-brandGreen-600"></i> Profil 
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Image Column (Identical Frame Style in Reference Image) -->
+                        <div class="w-full lg:w-1/2 relative flex justify-center">
+                            <div class="relative w-full max-w-lg z-10 p-4 bg-white/80 backdrop-blur border border-slate-100 rounded-[2.5rem] shadow-2xl">
+                                <div class="overflow-hidden rounded-[2rem] aspect-[4/3] relative">
+                                    <!-- Fallback to illustration if image isn't loaded -->
+                                    <img src="hc:\Users\user\OneDrive\Gambar\Saved Pictures\WhatsApp Image 2026-05-17 at 09.26.16.jpeg" 
+                                         alt="Klinik Griya Bromo Front" 
+                                         class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
+                                         onerror="this.src='Profil.jpeg'">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent"></div>
+                                    <div class="absolute bottom-6 left-6 right-6 text-white">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-brandGold-400">Gedung Utama</p>
+                                        <h3 class="font-extrabold text-lg">Klinik Pratama Griya Bromo</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Dynamic Backing Shapes -->
+                            <div class="absolute -bottom-8 -left-8 w-44 h-44 bg-brandGold-500/10 rounded-full blur-3xl"></div>
+                            <div class="absolute -top-8 -right-8 w-60 h-60 bg-brandGreen-600/10 rounded-full blur-3xl"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fast-Fact Highlights Section (Matches Yellow Bar Header from image) -->
+            <div class="py-16 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-brandGold-600 font-extrabold text-sm tracking-widest uppercase block mb-3">Fasilitas Kesehatan Tingkat Pertama</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">Layanan <span class="text-brandGreen-600">BPJS</span> dan <span class="text-brandBlue-600">Non-BPJS</span></h2>
+                        <div class="w-20 h-1 bg-brandGold-500 mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+                        <!-- BPJS & Non-BPJS Summary -->
+                        <div class="bg-gradient-to-br from-emerald-50/50 to-white border border-emerald-100 p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-600/5 rounded-full -mr-6 -mt-6"></div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 bg-brandGreen-100 text-brandGreen-700 rounded-xl flex items-center justify-center text-2xl">
+                                    <i class="fas fa-shield-check"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900">Program BPJS & Umum</h3>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Terbuka untuk seluruh peserta BPJS Kesehatan dan Pasien Umum. Akses penuh ke seluruh poli utama klinik.
+                            </p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center gap-2 text-sm text-slate-700"><i class="fas fa-circle-check text-brandGreen-600"></i> Poli Umum & Gigi</li>
+                                <li class="flex items-center gap-2 text-sm text-slate-700"><i class="fas fa-circle-check text-brandGreen-600"></i> Kesehatan Ibu & Anak (KIA)</li>
+                                <li class="flex items-center gap-2 text-sm text-slate-700"><i class="fas fa-circle-check text-brandGreen-600"></i> KB & Imunisasi Anak</li>
+                            </ul>
+                            <button onclick="navigateTo('layanan')" class="text-brandGreen-700 font-bold text-sm hover:underline flex items-center gap-1 font-extrabold">Selengkapnya <i class="fas fa-chevron-right text-xs"></i></button>
+                        </div>
+
+                        <!-- Exclusive Non-BPJS Summary -->
+                         <div class="bg-gradient-to-br from-blue-50/50 to-white border border-blue-100 p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-24 h-24 bg-brandBlue-700/5 rounded-full -mr-6 -mt-6"></div>
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-12 h-12 bg-blue-100 text-brandBlue-700 rounded-xl flex items-center justify-center text-2xl">
+                                    <i class="fas fa-house-medical"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900">Premium Non-BPJS</h3>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                Layanan eksklusif di luar jaminan BPJS untuk kenyamanan optimal perawatan kesehatan langsung di kediaman Anda.
+                            </p>
+                             <div class="bg-white p-4 rounded-2xl border border-blue-100 shadow-sm mb-6 flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-bold text-brandBlue-700 text-sm">Layanan Home Care</h4>
+                                    <p class="text-[11px] text-slate-500">Perawatan luka eksklusif & kunjungan dokter di rumah.</p>
+                                </div>
+                                <span class="bg-brandGold-400/20 text-brandGold-600 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-full">Eksklusif</span>
+                            </div>
+                            <button onclick="navigateTo('layanan')" class="text-brandBlue-700 font-bold text-sm hover:underline flex items-center gap-1 font-extrabold">Lihat Detail Paket <i class="fas fa-chevron-right text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Prolanis Banner & Info Shortcut -->
+            <div class="py-16 bg-slate-50 border-y border-slate-100">
+                <div class="container mx-auto px-6">
+                    <div class="max-w-4xl mx-auto bg-brandGreen-950 rounded-[3rem] p-8 md:p-12 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+                        <div>
+                            <span class="text-brandGold-400 font-bold text-xs uppercase tracking-widest">Program Pengelolaan Penyakit Kronis</span>
+                            <h3 class="text-2xl sm:text-3xl font-black mt-2 mb-4 text-white">Ikuti Program PROLANIS</h3>
+                            <p class="text-sm text-slate-300 max-w-xl">
+                                Layanan khusus bagi penderita penyakit kronis seperti Diabetes dan Hipertensi dengan pemantauan teratur, pemeriksaan lab gratis, dan senam bersama secara berkala.
+                            </p>
+                        </div>
+                        <button onclick="navigateTo('prolanis')" class="bg-brandGold-500 hover:bg-brandGold-600 text-brandGreen-950 px-8 py-4 rounded-2xl font-black transition whitespace-nowrap text-sm uppercase tracking-wide">
+                            Info Prolanis <i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Slider Cards (Pendaftaran & Konsultasi) -->
+            <div class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center max-w-xl mx-auto mb-12">
+                        <h2 class="text-3xl font-extrabold">Ingin Berkunjung ke Klinik?</h2>
+                        <p class="text-sm text-slate-500 mt-2">Dapatkan kemudahan proses pendaftaran baik online maupun offline.</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-start gap-4 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-xl text-brandBlue-700 shrink-0">
+                                <i class="fas fa-mobile-screen"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-lg">Pendaftaran via Mobile JKN</h4>
+                                <p class="text-xs text-slate-500 mt-1 mb-3">Antri lebih awal dari mana saja tanpa harus mengantri di meja administrasi.</p>
+                                <button onclick="navigateTo('registrasi')" class="text-brandBlue-700 font-bold text-xs hover:underline">Baca Alur <i class="fas fa-angle-right"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-start gap-4 hover:shadow-md transition">
+                            <div class="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-xl text-brandGreen-700 shrink-0">
+                                <i class="fas fa-user-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-slate-900 text-lg">Pendaftaran Offline (Langsung)</h4>
+                                <p class="text-xs text-slate-500 mt-1 mb-3">Kunjungi klinik kami langsung di Jalan Bromo, dan staf ramah kami akan segera melayani Anda.</p>
+                                <button onclick="navigateTo('registrasi')" class="text-brandGreen-700 font-bold text-xs hover:underline">Baca Alur <i class="fas fa-angle-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: LAYANAN ================= -->
+        <section id="page-layanan" class="page-view">
+            <!-- Breadcrumbs -->
+            <div class="bg-slate-100 py-4 border-b border-slate-200/60">
+                <div class="container mx-auto px-6 text-xs text-slate-500 font-medium flex items-center gap-2">
+                    <button onclick="navigateTo('menu')" class="hover:text-brandGreen-600">Menu</button>
+                    <i class="fas fa-chevron-right text-[8px]"></i>
+                    <span class="text-slate-800 font-bold">Layanan</span>
+                </div>
+            </div>
+
+            <div class="py-16">
+                <div class="container mx-auto px-6">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-950">Daftar Layanan Medis Kami</h2>
+                        <p class="text-slate-600 mt-3 text-sm">Menyediakan akses kesehatan tingkat pertama terlengkap untuk warga Malang dengan dukungan dokter ahli.</p>
+                    </div>
+
+                    <!-- Category Tabs (Interactive switching inside layanan page) -->
+                    <div class="flex justify-center mb-12">
+                        <div class="inline-flex bg-slate-100 p-1.5 rounded-2xl border border-slate-200/50">
+                            <button onclick="switchlayananCategory('bpjs')" id="tab-layanan-bpjs" class="px-6 py-2.5 rounded-xl text-xs font-bold transition-all focus:outline-none bg-white text-brandGreen-700 shadow-sm">
+                                BPJS & Umum (Layanan Klinik)
+                            </button>
+                            <button onclick="switchlayananCategory('non-bpjs')" id="tab-layanan-nonbpjs" class="px-6 py-2.5 rounded-xl text-xs font-bold transition-all focus:outline-none bg-white text-slate-600 hover:text-slate-900">
+                                Non-BPJS (Home Care Eksklusif)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- SUB-PAGE: BPJS & UMUM -->
+                    <div id="layanan-bpjs-content" class="space-y-12">
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <!-- Poli Umum -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 bg-emerald-100 text-brandGreen-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-stethoscope"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-950 mb-2">1. Poli Umum</h3>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Pemeriksaan fisik komprehensif, diagnosis penyakit umum, pengobatan, serta edukasi gaya hidup sehat untuk seluruh kelompok usia.
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-50 flex justify-between items-center text-xs text-brandGreen-700 font-bold">
+                                    <span>Jam Buka: Pagi & Sore</span>
+                                    <span class="bg-emerald-50 px-2 py-1 rounded">BPJS / UMUM</span>
+                                </div>
+                            </div>
+
+                            <!-- Poli Gigi -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 bg-emerald-100 text-brandGreen-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-tooth"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-950 mb-2">2. Poli Gigi</h3>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Pelayanan kesehatan gigi primer mulai dari pembersihan karang gigi (scaling), tambal gigi, pencabutan, serta konsultasi kesehatan mulut.
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-50 flex justify-between items-center text-xs text-brandGreen-700 font-bold">
+                                    <span>Jam Buka: Pagi & Sore</span>
+                                    <span class="bg-emerald-50 px-2 py-1 rounded">BPJS / UMUM</span>
+                                </div>
+                            </div>
+
+                            <!-- KIA -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 bg-emerald-100 text-brandGreen-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-baby-carriage"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-950 mb-2">3. Kesehatan Ibu & Anak (KIA)</h3>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Pemeriksaan kehamilan berkala, tumbuh kembang anak, perawatan pasca melahirkan, dan edukasi gizi balita oleh bidan terampil.
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-50 flex justify-between items-center text-xs text-brandGreen-700 font-bold">
+                                    <span class="text-brandGold-600"><i class="fas fa-info-circle"></i> Jadwal Khusus KIA</span>
+                                    <span class="bg-emerald-50 px-2 py-1 rounded">BPJS / UMUM</span>
+                                </div>
+                            </div>
+
+                            <!-- Imunisasi -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 bg-emerald-100 text-brandGreen-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-syringe"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-950 mb-2">4. Imunisasi Dasar Anak</h3>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Pemberian vaksin wajib bagi bayi & anak untuk mencegah penularan penyakit menular (BCG, Polio, DPT, Hepatitis B, Campak).
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-50 flex justify-between items-center text-xs text-brandGreen-700 font-bold">
+                                    <span>Mengikuti Jadwal KIA</span>
+                                    <span class="bg-emerald-50 px-2 py-1 rounded">BPJS / UMUM</span>
+                                </div>
+                            </div>
+
+                            <!-- KB -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 bg-emerald-100 text-brandGreen-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-user-friends"></i>
+                                    </div>
+                                    <h3 class="text-lg font-bold text-slate-950 mb-2">5. Pelayanan Keluarga Berencana (KB)</h3>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Konseling keluarga berencana dan penyediaan alat kontrasepsi (suntik KB, pil KB, pemasangan IUD/Implan) yang terstandarisasi.
+                                    </p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-slate-50 flex justify-between items-center text-xs text-brandGreen-700 font-bold">
+                                    <span>Konsultasikan dengan Bidan</span>
+                                    <span class="bg-emerald-50 px-2 py-1 rounded">BPJS / UMUM</span>
+                                </div>
+                            </div>
+
+                            <!-- Penunjang: Apotek & Lab -->
+                            <div class="bg-gradient-to-tr from-brandGreen-950 to-emerald-900 text-white p-8 rounded-[2rem] shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <span class="text-brandGold-400 text-[10px] font-bold uppercase tracking-wider block mb-2">Penunjang Klinik</span>
+                                    <h3 class="text-lg font-bold mb-4">Apotik & Laboratorium Utama</h3>
+                                    <p class="text-xs text-emerald-100/80 leading-relaxed">
+                                        Apotik kami menjamin kesiapan obat resep. Laboratorium melayani pengambilan tes darah rutin untuk pasien Prolanis atau rujukan.
+                                    </p>
+                                </div>
+                                <div class="text-[11px] text-brandGold-400 font-medium">
+                                    <i class="fas fa-circle-exclamation mr-1"></i> Lab buka khusus pagi hari (Sabtu-Minggu tutup).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-PAGE: NON-BPJS (HOME CARE ONLY) -->
+                    <div id="layanan-nonbpjs-content" class="hidden space-y-12">
+                        <!-- Home Care Introduction Block -->
+                        <div class="bg-gradient-to-r from-blue-900 to-indigo-950 text-white p-8 md:p-12 rounded-[3rem] shadow-xl relative overflow-hidden">
+                            <div class="absolute right-0 bottom-0 w-80 h-80 bg-white/5 rounded-full blur-3xl -mr-20 -mb-20"></div>
+                            <div class="relative z-10 max-w-3xl">
+                                <span class="bg-brandGold-400 text-slate-950 text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full inline-block mb-4">Layanan Unggulan Eksklusif</span>
+                                <h3 class="text-2xl sm:text-3xl font-black mb-4">Layanan Home Care</h3>
+                                <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6">
+                                    Kami memahami tantangan pasien yang sulit bepergian keluar rumah. Layanan **Home Care Klinik Griya Bromo** membawa tenaga medis berpengalaman, peralatan medis steril, dan obat-obatan langsung ke kamar tidur pasien.
+                                </p>
+                                <div class="flex flex-wrap gap-4 text-xs font-semibold text-brandGold-400">
+                                    <span><i class="fas fa-check-circle mr-1"></i> Perawat Terlatih</span>
+                                    <span><i class="fas fa-check-circle mr-1"></i> Peralatan Medis Steril</span>
+                                    <span><i class="fas fa-check-circle mr-1"></i> Tanpa Biaya Pendaftaran Antrian</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <!-- Paket 1: Rawat Luka DM -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 bg-blue-100 text-brandBlue-700 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-band-aid"></i>
+                                    </div>
+                                    <h4 class="font-extrabold text-slate-950 text-lg mb-2">Rawat Luka DM di Rumah</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                        Perawatan intensif dan pembersihan luka ulkus diabetikum (Diabetes Melitus) menggunakan cairan antiseptik modern untuk mempercepat proses regenerasi jaringan.
+                                    </p>
+                                    <ul class="text-xs text-slate-600 space-y-2">
+                                        <li><i class="fas fa-check text-brandGreen-600 mr-1"></i> Penggantian perban steril</li>
+                                        <li><i class="fas fa-check text-brandGreen-600 mr-1"></i> Debridement luka ringan</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Paket 2: Kunjungan Dokter & General Checkup -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between relative border-t-4 border-brandGold-500">
+                                <div class="absolute -top-3.5 right-6 bg-brandGold-500 text-slate-950 px-3 py-1 rounded-full text-[10px] font-extrabold uppercase">Terfavorit</div>
+                                <div>
+                                    <div class="w-12 h-12 bg-yellow-100 text-brandGold-600 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-user-doctor"></i>
+                                    </div>
+                                    <h4 class="font-extrabold text-slate-950 text-lg mb-2">Kunjungan Dokter & General Checkup</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                        Dokter dan perawat kami berkunjung secara langsung untuk memeriksa kondisi vital, meresepkan obat, dan mengambil sampel laboratorium penunjang.
+                                    </p>
+                                    <ul class="text-xs text-slate-600 space-y-2">
+                                        <li><i class="fas fa-check text-brandGreen-600 mr-1"></i> Konsultasi medis langsung di tempat</li>
+                                        <li><i class="fas fa-check text-brandGreen-600 mr-1"></i> Cek Tensi, Kolesterol, & Asam Urat</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Paket 3: Swab Antigen & Cek Lab Rumah -->
+                            <div class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 bg-blue-100 text-brandBlue-700 rounded-2xl flex items-center justify-center text-xl mb-6">
+                                        <i class="fas fa-vial"></i>
+                                    </div>
+                                    <h4 class="font-extrabold text-slate-950 text-lg mb-2">Swab Antigen & Cek Lab Rumah</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                        Pengambilan sampel darah, tes urin, atau tes usap (Swab Antigen) secara langsung di kediaman Anda untuk menghindari risiko penularan di luar.
+                                    </p>
+                                    <ul class="text-xs text-slate-600 space-y-2">
+                                        <li><i class="fas fa-check text-brandGreen-600 mr-1"></i> Hasil laboratorium dikirim via WhatsApp</li>
+                                        <li><i class="fas fa-check text-brandGreen-600 mr-1"></i> Petugas dengan APD standar aman</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+               </div>
+           </div>
+    </section>
+
+    <!-- ================= PAGE 3: PROLANIS ================= -->
+    <section id="page-prolanis" class="page-view">
+            <!-- Breadcrumbs -->
+            <div class="bg-slate-100 py-4 border-b border-slate-200/60">
+                <div class="container mx-auto px-6 text-xs text-slate-500 font-medium flex items-center gap-2">
+                    <button onclick="navigateTo('menu')" class="hover:text-brandGreen-600">Menu</button>
+                    <i class="fas fa-chevron-right text-[8px]"></i>
+                    <span class="text-slate-800 font-bold">Prolanis</span>
+                </div>
+            </div>
+
+            <div class="py-16">
+                <div class="container mx-auto px-6 max-w-5xl">
+                    <div class="text-center mb-12">
+                        <span class="text-brandGold-600 font-extrabold text-sm tracking-widest uppercase block mb-3">Layanan Pengelolaan Teratur</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-950">Mengenal Program PROLANIS</h2>
+                        <p class="text-slate-600 mt-2 text-sm max-w-xl mx-auto">Sistem layanan kesehatan proaktif bagi pasien yang didiagnosis menderita penyakit kronis terkontrol demi menjaga produktivitas hidup.</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-12 items-center mb-16">
+                        <!-- Left Illustration or Text Detail -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <h3 class="text-2xl font-bold text-slate-900 leading-tight">Apa itu Program PROLANIS?</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                <strong>PROLANIS</strong> adalah singkatan dari <strong>Program Pengelolaan Penyakit Kronis</strong> yang diinisiasi oleh BPJS Kesehatan. Fokus utama program ini adalah memelihara kesehatan penderita penyakit kronis agar dapat mencapai kualitas hidup yang optimal.
+                            </p>
+                            <div class="p-6 bg-emerald-50 rounded-2xl border border-emerald-100/50">
+                                <h4 class="font-bold text-brandGreen-800 mb-2">Penyakit Kronis yang Dipantau:</h4>
+                                <ul class="space-y-2 text-xs text-slate-700">
+                                    <li class="flex items-center gap-2"><i class="fas fa-heart text-red-500"></i> <strong>Hipertensi:</strong> Pengontrolan tekanan darah berkala agar terhindar dari stroke & serangan jantung.</li>
+                                    <li class="flex items-center gap-2"><i class="fas fa-droplet text-red-600"></i> <strong>Diabetes Melitus:</strong> Pemantauan kadar gula darah puasa (GDP) dan kadar gula darah post-prandial (GD2PP).</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Benefit list -->
+                        <div class="lg:col-span-5 bg-white border border-slate-100 p-8 rounded-[2.5rem] shadow-sm relative">
+                            <div class="absolute -top-4 left-6 bg-brandGold-500 text-slate-950 text-[10px] font-extrabold uppercase px-3 py-1 rounded-full">Keuntungan Anggota</div>
+                            <h4 class="text-lg font-bold text-slate-950 mb-6">Fasilitas yang Didapatkan:</h4>
+                            <ul class="space-y-4 text-xs text-slate-700">
+                                <li class="flex gap-3"><i class="fas fa-circle-check text-brandGreen-600 text-lg"></i> <div><strong>Pemeriksaan Lab Gratis:</strong> Tes darah & urine berkala gratis bagi peserta faskes.</div></li>
+                                <li class="flex gap-3"><i class="fas fa-circle-check text-brandGreen-600 text-lg"></i> <div><strong>Senam Prolanis:</strong> Olahraga fisik terukur bersama instruktur berpengalaman.</div></li>
+                                <li class="flex gap-3"><i class="fas fa-circle-check text-brandGreen-600 text-lg"></i> <div><strong>Edukasi Kesehatan:</strong> Seminar berkala mengenai pola diet & gaya hidup sehat.</div></li>
+                                <li class="flex gap-3"><i class="fas fa-circle-check text-brandGreen-600 text-lg"></i> <div><strong>Surat Rujukan Teratur:</strong> Fasilitasi administrasi jika membutuhkan penanganan dokter spesialis di Rumah Sakit.</div></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Steps to Join Prolanis -->
+                    <div class="bg-brandGreen-950 text-white rounded-[3rem] p-8 md:p-12">
+                        <h3 class="text-xl sm:text-2xl font-bold mb-8 text-center">Cara Menjadi Anggota Prolanis di Griya Bromo</h3>
+                        <div class="grid sm:grid-cols-3 gap-8">
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 bg-brandGold-500 text-brandGreen-950 font-black rounded-full flex items-center justify-center text-lg">1</div>
+                                <h4 class="font-bold">Skrining Kesehatan</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">Periksakan diri ke dokter kami di Poli Umum untuk memastikan diagnosis (Hipertensi/Diabetes).</p>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 bg-brandGold-500 text-brandGreen-950 font-black rounded-full flex items-center justify-center text-lg">2</div>
+                                <h4 class="font-bold">Verifikasi BPJS</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">Tunjukkan kartu BPJS Kesehatan Anda untuk didaftarkan ke sistem manajemen database faskes Prolanis.</p>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="w-10 h-10 bg-brandGold-500 text-brandGreen-950 font-black rounded-full flex items-center justify-center text-lg">3</div>
+                                <h4 class="font-bold">Mulai Program</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">Ikuti grup koordinasi WhatsApp untuk menerima jadwal senam bulanan dan jadwal penjemputan obat.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: Profil ================= -->
+        <section id="page-profil" class="page-view">
+         <!-- Breadcrumbs -->
+            <div class="bg-slate-100 py-4 border-b border-slate-200/60">
+                <div class="container mx-auto px-6 text-xs text-slate-500 font-medium flex items-center gap-2">
+                    <button onclick="navigateTo('menu')" class="hover:text-brandGreen-600">Menu</button>
+                    <i class="fas fa-chevron-right text-[8px]"></i>
+                    <span class="text-slate-800 font-bold">Profil </span>
+                </div>
+                
+            <!-- Visi Misi & Tata Nilai -->
+            <div class="py-16 bg-slate-50 border-t border-slate-100">
+                <div class="container mx-auto px-6 max-w-5xl">
+                    <div class="text-center mb-16">
+                        <span class="text-brandGold-600 font-extrabold text-xs uppercase tracking-widest block">Landasan Operasional</span>
+                        <h2 class="text-3xl font-black text-slate-900 leading-tight">Visi, Misi & Tata Nilai</h2>
+                        <div class="w-20 h-1 bg-brandGreen-600 mx-auto mt-4 rounded-full"></div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 mb-16">
+                        <!-- Visi -->
+                        <div class="bg-white border border-slate-200/60 p-8 rounded-[2rem] shadow-sm relative">
+                            <span class="absolute top-6 right-6 text-emerald-100 text-5xl font-black"><i class="fas fa-eye"></i></span>
+                            <h3 class="text-xl font-bold text-brandGreen-700 mb-4">Visi Kami</h3>
+                            <blockquote class="text-base text-slate-700 font-bold leading-relaxed border-l-4 border-brandGold-500 pl-4 py-1">
+                                "Menjadi fasilitas Kesehatan tingkat pertama yang berkualitas dan terjangkau"
+                            </blockquote>
+                        </div>
+
+                        <!-- Misi -->
+                        <div class="bg-white border border-slate-200/60 p-8 rounded-[2rem] shadow-sm">
+                            <h3 class="text-xl font-bold text-brandGreen-700 mb-6">Misi Kami</h3>
+                            <ul class="space-y-4 text-xs text-slate-700">
+                                <li class="flex gap-3 items-start">
+                                    <span class="w-5 h-5 bg-brandGreen-100 text-brandGreen-700 rounded-full flex items-center justify-center shrink-0 font-bold text-[10px]">1</span>
+                                    <span>Menyediakan layanan Kesehatan promotif, preventif dan kuratif secara komprehensif.</span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <span class="w-5 h-5 bg-brandGreen-100 text-brandGreen-700 rounded-full flex items-center justify-center shrink-0 font-bold text-[10px]">2</span>
+                                    <span>Melayani Kesehatan masyarakat bersama sumber daya yang kompeten dan profesional.</span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <span class="w-5 h-5 bg-brandGreen-100 text-brandGreen-700 rounded-full flex items-center justify-center shrink-0 font-bold text-[10px]">3</span>
+                                    <span> memberikan pelayanan Kesehatan komprehensif dan satu atap.</span>
+                                </li>
+                                <li class="flex gap-3 items-start">
+                                    <span class="w-5 h-5 bg-brandGreen-100 text-brandGreen-700 rounded-full flex items-center justify-center shrink-0 font-bold text-[10px]">4</span>
+                                    <span>Menjalin Kerjasama secara profesional dengan stakeholder pembiayaan Kesehatan demi terwujudnya layanan Kesehatan universal.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:col-span-5 bg-gradient-to-br from-emerald-500 to-brandGreen-700 text-white p-8 rounded-[2.5rem] shadow-xl relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full"></div>
+                            <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><i class="fas fa-heartbeat"></i> Esensi Pelayanan</h3>
+                            <ul class="space-y-4 text-xs">
+                                <li class="flex gap-2">
+                                    <span class="font-bold text-brandGold-400">01.</span>
+                                    <span><strong>Promotif:</strong> Mengedukasi pola hidup sehat di lingkungan masyarakat.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="font-bold text-brandGold-400">02.</span>
+                                    <span><strong>Preventif:</strong> Pencegahan dini penyakit dengan imunisasi & screening berkala.</span>
+                                </li>
+                                <li class="flex gap-2">
+                                    <span class="font-bold text-brandGold-400">03.</span>
+                                    <span><strong>Kuratif:</strong> Penanganan cepat dan tepat oleh tim medis profesional medis.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                    <!-- Tata Nilai & Tujuan Klinik -->
+                    <div class="bg-brandGreen-950 text-white rounded-[3rem] p-8 md:p-12 shadow-xl">
+                        <div class="grid md:grid-cols-2 gap-10">
+                            <!-- Tujuan Klinik -->
+                            <div>
+                                <h3 class="text-lg font-bold text-brandGold-400 mb-6 uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fas fa-bullseye"></i> Tujuan Klinik
+                                </h3>
+                                <ul class="space-y-4 text-xs text-slate-300">
+                                    <li class="flex gap-2"><i class="fas fa-check text-brandGold-400"></i> Memberikan pelayanan Kesehatan primer secara komprehensif dan profesional.</li>
+                                    <li class="flex gap-2"><i class="fas fa-check text-brandGold-400"></i> Menciptakan sumber daya manusia yang berkualitas.</li>
+                                    <li class="flex gap-2"><i class="fas fa-check text-brandGold-400"></i> Memberikan layanan yang murah dan terjangkau bagi masyarakat.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Tata Nilai RAP-I -->
+                            <div>
+                                <h3 class="text-lg font-bold text-brandGold-400 mb-6 uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fas fa-gem"></i> Tata Nilai (RAP-I)
+                                </h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                        <h4 class="font-bold text-brandGreen-100">Ramah</h4>
+                                        <p class="text-[10px] text-slate-300 mt-1">Selalu melayani dengan ramah dan penuh senyuman.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                        <h4 class="font-bold text-brandGreen-100">Adil</h4>
+                                        <p class="text-[10px] text-slate-300 mt-1">Pelayanan tanpa membedakan agama, suku, ras, dan status sosial.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                        <h4 class="font-bold text-brandGreen-100">Profesional</h4>
+                                        <p class="text-[10px] text-slate-300 mt-1">Didukung sumber daya yang kompeten di bidang medis.</p>
+                                    </div>
+                                    <div class="bg-white/5 p-4 rounded-xl border border-white/10">
+                                        <h4 class="font-bold text-brandGreen-100">Inovatif</h4>
+                                        <p class="text-[10px] text-slate-300 mt-1">Perbaikan terus-menerus demi layanan efektif & efisien.</p>
+                                    </div>
+                                </div>
+                             </div>
+
+                 </div>
+             </div> 
+         </section>
+
+
+     <!-- ================= PAGE 5: REGISTRASI ================= -->
+     <section id="page-registrasi" class="page-view">
+            <!-- Breadcrumbs -->
+            <div class="bg-slate-100 py-4 border-b border-slate-200/60">
+                <div class="container mx-auto px-6 text-xs text-slate-500 font-medium flex items-center gap-2">
+                    <button onclick="navigateTo('menu')" class="hover:text-brandGreen-600">Menu</button>
+                    <i class="fas fa-chevron-right text-[8px]"></i>
+                    <span class="text-slate-800 font-bold">Registrasi</span>
+                </div>
+            </div>
+
+            <div class="py-16">
+                <div class="container mx-auto px-6 max-w-4xl">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-extrabold text-slate-950">Alur Pendaftaran Pasien</h2>
+                        <p class="text-slate-600 mt-2 text-sm">Kemudahan akses pendaftaran pasien baru maupun lama untuk mempercepat durasi pelayanan medis.</p>
+                    </div>
+
+                    <!-- Side by Side Layout for Offline & Online -->
+                    <div class="grid md:grid-cols-2 gap-10 mb-16">
+                        <!-- Online (Mobile JKN) -->
+                        <div class="bg-white border border-slate-100 p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <div class="absolute -top-4 -right-4 w-16 h-16 bg-brandBlue-700/5 rounded-bl-[2rem] flex items-center justify-center text-brandBlue-700 font-bold text-lg"><i class="fas fa-mobile-screen-button"></i></div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-6 pr-8">Alur Online (Mobile JKN)</h3>
+                                <ul class="space-y-6 text-xs text-slate-600">
+                                    <li class="flex gap-4">
+                                        <div class="w-6 h-6 bg-blue-100 text-brandBlue-700 rounded-full flex items-center justify-center shrink-0 font-bold">1</div>
+                                        <div><strong>Unduh Aplikasi:</strong> Download Mobile JKN di Google Play Store atau App Store.</div>
+                                    </li>
+                                    <li class="flex gap-4">
+                                        <div class="w-6 h-6 bg-blue-100 text-brandBlue-700 rounded-full flex items-center justify-center shrink-0 font-bold">2</div>
+                                        <div><strong>Registrasi Faskes:</strong> Masuk ke akun Anda dan pilih menu 'Pendaftaran Pelayanan'.</div>
+                                    </li>
+                                    <li class="flex gap-4">
+                                        <div class="w-6 h-6 bg-blue-100 text-brandBlue-700 rounded-full flex items-center justify-center shrink-0 font-bold">3</div>
+                                        <div><strong>Ambil Nomor Antrian:</strong> Pilih Klinik Griya Bromo, pilih poli tujuan, pilih jadwal kunjungan, lalu simpan nomor antrian digital Anda.</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-slate-600 text-xs mt-8">
+                                <i class="fas fa-circle-exclamation text-brandBlue-700 mr-1"></i> Tunjukkan kode QR/Nomor antrean digital ke loket saat Anda tiba di klinik.
+                            </div>
+                        </div>
+
+                        <!-- Offline (On-Site) -->
+                        <div class="bg-white border border-slate-100 p-8 rounded-[2.5rem] shadow-sm relative overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <div class="absolute -top-4 -right-4 w-16 h-16 bg-brandGreen-600/5 rounded-bl-[2rem] flex items-center justify-center text-brandGreen-700 font-bold text-lg"><i class="fas fa-walking"></i></div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-6 pr-8">Alur Offline (Datang Langsung)</h3>
+                                <ul class="space-y-6 text-xs text-slate-600">
+                                    <li class="flex gap-4">
+                                        <div class="w-6 h-6 bg-emerald-100 text-brandGreen-700 rounded-full flex items-center justify-center shrink-0 font-bold">1</div>
+                                        <div><strong>Ambil Nomor:</strong> Ambil nomor antrian manual pada mesin antrian di dekat pintu masuk klinik.</div>
+                                    </li>
+                                    <li class="flex gap-4">
+                                        <div class="w-6 h-6 bg-emerald-100 text-brandGreen-700 rounded-full flex items-center justify-center shrink-0 font-bold">2</div>
+                                        <div><strong>Loket Administrasi:</strong> Saat nomor dipanggil, serahkan kartu identitas (KTP/Kartu BPJS) Anda kepada petugas administrasi.</div>
+                                    </li>
+                                    <li class="flex gap-4">
+                                        <div class="w-6 h-6 bg-emerald-100 text-brandGreen-700 rounded-full flex items-center justify-center shrink-0 font-bold">3</div>
+                                        <div><strong>Tunggu di Poli:</strong> Pasien dipersilakan menunggu di depan ruang poli masing-masing hingga dipanggil oleh perawat.</div>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 text-slate-600 text-xs mt-8">
+                                <i class="fas fa-circle-info text-brandGreen-700 mr-1"></i> Pendaftaran offline disarankan datang 30 menit sebelum jadwal operasional dokter dimulai.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 6: Tim Dokter ================= -->
+        <section id="page-tim dokter" class="page-view">
+            <!-- Breadcrumbs -->
+            <div class="bg-slate-100 py-4 border-b border-slate-200/60">
+                <div class="container mx-auto px-7 text-xs text-slate-500 font-medium flex items-center gap-2">
+                    <button onclick="navigateTo('menu')" class="hover:text-brandGreen-600">Menu</button>
+                    <i class="fas fa-chevron-right text-[8px]"></i>
+                    <span class="text-slate-800 font-bold">Tim Dokter</span>
+                </div>
+            </div>
+
+            <div class="py-16">
+                <div class="container mx-auto px-7">
+                    <div class="text-center max-w-2xl mx-auto mb-16">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-950">Tim Medis Klinik Griya Bromo</h2>
+                        <p class="text-slate-600 mt-2 text-sm">Dokter, bidan, dan perawat ahli kami yang berdedikasi tinggi memberikan pelayanan dengan penuh senyum dan profesionalisme.</p>
+                    </div>
+
+                     <!-- Doctors Grid -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                        <!-- dr. Ni Made Ayu Priska Mulyantari -->
+                        <div class="bg-white border border-slate-100 rounded-[2.5rem] p-4 text-center shadow-sm hover:shadow-md transition group">
+                            <div class="aspect-[4/5] rounded-[2rem] overflow-hidden mb-6 relative">
+                                <img src="download.jfif" 
+                                     alt="dr. Ni Made Ayu Priska Mulyantari" 
+                                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                                     onerror="this.src='https://placehold.co/400x500/1e40af/ffffff?text=dr.+Priska'">
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base">dr. Ni Made Ayu Priska Mulyantari.</h4>
+                            <p class="text-xs text-brandGreen-700 font-bold uppercase tracking-wider mt-1">Dokter Utama / Poli Umum</p>
+                        </div>
+
+                   <!-- Dr. Maysarah -->
+                        <div class="bg-white border border-slate-100 rounded-[2.5rem] p-4 text-center shadow-sm hover:shadow-md transition group">
+                            <div class="aspect-[4/5] rounded-[2rem] overflow-hidden mb-6 relative">
+                                <img src="dr.Maysarah.jfif" 
+                                     alt="dr. Maysarah Putri Angelia" 
+                                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                                     onerror="this.src='https://placehold.co/400x500/1e40af/ffffff?text=dr.+sarah'">
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-base">dr. Maysarah Putri Angelia</h4>
+                            <p class="text-xs text-brandGreen-700 font-bold uppercase tracking-wider mt-1">Poli Umum</p>
+                        </div>
+
+                        <!-- dr. Hashinatl Hurriyyah -->
+                        <div class="bg-white border border-slate-100 rounded-[2.5rem] p-4 text-center shadow-sm hover:shadow-md transition group">
+                            <div class="aspect-[7/8] rounded-[2rem] overflow-hidden mb-6 relative">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" 
+                                     alt="dr. Hashinatl Hurriyyah" 
+                                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                                     onerror="this.src='https://placehold.co/400x500/1e40af/ffffff?text=dr.+Iin'">
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">dr. Hashinatl Hurriyyah</h4>
+                            <p class="text-xs text-brandGreen-700 font-bold uppercase tracking-wider mt-1">Poli Umum</p>
+                        </div>
+
+                        <!-- dr. Imtiyaz Tsani -->
+                        <div class="bg-white border border-slate-100 rounded-[2.5rem] p-4 text-center shadow-sm hover:shadow-md transition group">
+                            <div class="aspect-[7/8] rounded-[2rem] overflow-hidden mb-6 relative">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" 
+                                     alt="dr. Imtiyaz Tsani" 
+                                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                                     onerror="this.src='https://placehold.co/400x500/1e40af/ffffff?text=dr.+Tiyaz'">
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">dr. Imtiyaz Tsani</h4>
+                            <p class="text-xs text-brandGreen-700 font-bold uppercase tracking-wider mt-1">Poli Umum</p>
+                        </div>
+
+                        <!-- drg. Alfila Dinanti Nilasari -->
+                        <div class="bg-white border border-slate-100 rounded-[2.5rem] p-4 text-center shadow-sm hover:shadow-md transition group">
+                            <div class="aspect-[7/8] rounded-[2rem] overflow-hidden mb-6 relative">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" 
+                                     alt="drg. Alfila Dinanti Nilasari" 
+                                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                                     onerror="this.src='https://placehold.co/400x500/1e40af/ffffff?text=dr.+Alfila'">
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">drg. Alfila Dinanti Nilasari</h4>
+                            <p class="text-xs text-brandGreen-700 font-bold uppercase tracking-wider mt-1">Poli Gigi</p>
+                        </div>
+
+                        <!-- drg. Kharisma Gaprila Putri -->
+                        <div class="bg-white border border-slate-100 rounded-[2.5rem] p-4 text-center shadow-sm hover:shadow-md transition group">
+                            <div class="aspect-[7/8] rounded-[2rem] overflow-hidden mb-6 relative">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" 
+                                     alt="drg. Kharisma Gaprila Putri" 
+                                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                                     onerror="this.src='https://placehold.co/400x500/1e40af/ffffff?text=dr.+Kharisma'">
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">drg. Kharisma Gaprila Putri</h4>
+                            <p class="text-xs text-brandGreen-700 font-bold uppercase tracking-wider mt-1">Poli Gigi</p>
+                        </div>
+
+                        <!-- drg. Shela Annisa' Agustina -->
+                        <div class="bg-white border border-slate-100 rounded-[2.5rem] p-4 text-center shadow-sm hover:shadow-md transition group">
+                            <div class="aspect-[7/8] rounded-[2rem] overflow-hidden mb-6 relative">
+                                <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" 
+                                     alt="drg. Shela Annisa' Agustina" 
+                                     class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500"
+                                     onerror="this.src='https://placehold.co/400x500/1e40af/ffffff?text=dr.+Shela'">
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-lg">drg. Shela Annisa' Agustina</h4>
+                            <p class="text-xs text-brandGreen-700 font-bold uppercase tracking-wider mt-1">Poli Gigi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 7: JADWAL ================= -->
+        <section id="page-jadwal" class="page-view">
+        <!-- Breadcrumbs -->
+            <div class="bg-slate-100 py-4 border-b border-slate-200/60">
+                <div class="container mx-auto px-6 text-xs text-slate-500 font-medium flex items-center gap-2">
+                    <button onclick="navigateTo('menu')" class="hover:text-brandGreen-600">Menu</button>
+                    <i class="fas fa-chevron-right text-[8px]"></i>
+                    <span class="text-slate-800 font-bold">Jadwal</span>
+                </div>
+            </div>
+
+            <div class="py-16">
+                <div class="container mx-auto px-6">
+                    <div class="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+                        <!-- Contact Info Block -->
+                        <div class="space-y-10">
+                            <div>
+                                <h2 class="text-3xl font-extrabold text-slate-950">Informasi Jam Operasional</h2>
+                                <p class="text-slate-600 mt-2 text-sm">Harap perhatikan perbedaan jam operasional Klinik dari Poli Umum, Poli Gigi, Laboratorium, dan Poli KIA sebelum merencanakan kunjungan Anda.</p>
+                            </div>
+
+                            <!-- Operation Hours Schedule Card -->
+                            <div class="bg-slate-900 text-white rounded-[2.5rem] p-8 shadow-sm space-y-6">
+                                <div>
+                                    <h4 class="text-brandGold-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2 mb-3">
+                                        <i class="fas fa-clock"></i> Klinik Utama (Poli Umum & Gigi)
+                                    </h4>
+                                    <ul class="space-y-1.5 text-slate-300 ">
+                                        <li class="flex justify-between"><span>Senin - Sabtu</span></li>
+                                            • <strong> Pagi: </strong> <span>07.00 - 11.00 WIB </span><li>
+                                            • <strong> Sore: </strong> <span>14.00 - 18.00 WIB</span></li>
+                                        <li class="flex justify-between"><span>Sabtu</span> <span>07.00 - 11.00 WIB</span></li>
+                                        <li class="flex justify-between text-red-400 font-bold"><span>Minggu & Hari Libur Nasional</span> <span>Tutup</span></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="border-t border-slate-800 pt-4">
+                                    <h4 class="text-brandGold-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2 mb-3">
+                                        <i class="fas fa-baby-carriage"></i> Pelayanan Poli KIA
+                                    </h4>
+                                    <p class="text-xs text-slate-300 leading-relaxed">
+                                        • <strong>Senin, Rabu, Jumat, & Sabtu:</strong> Khusus Pagi Hari (07.00 - 11.00 WIB)<br>
+                                        • <strong>Selasa & Kamis:</strong> Khusus Siang/Sore (14.00 - 18.00 WIB)
+                                    </p>
+                                </div>
+
+                                <div class="border-t border-slate-800 pt-4">
+                                    <h4 class="text-brandGold-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2 mb-3">
+                                        <i class="fas fa-microscope"></i> Pemeriksaan Laboratorium
+                                    </h4>
+                                    <p class="text-xs text-slate-300">
+                                        Buka setiap pagi (Khusus hari Sabtu & Minggu libur).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Address & Phone Detail Cards -->
+                            <div class="grid sm:grid-cols-2 gap-6">
+                                <div class="bg-white border border-slate-100 p-6 rounded-2xl flex gap-3 shadow-sm">
+                                    <div class="w-10 h-10 bg-emerald-50 text-brandGreen-700 rounded-lg flex items-center justify-center text-lg shrink-0"><i class="fas fa-map-marker-alt"></i></div>
+                                    <div class="text-xs">
+                                        <h5 class="font-bold text-slate-900 mb-1">Alamat Klinik</h5>
+                                        <p class="text-slate-500 leading-relaxed">Jl. Bromo No.7 A, RW.7, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65112</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white border border-slate-100 p-6 rounded-2xl flex gap-3 shadow-sm">
+                                    <div class="w-10 h-10 bg-blue-50 text-brandBlue-700 rounded-lg flex items-center justify-center text-lg shrink-0"><i class="fas fa-phone"></i></div>
+                                    <div class="text-xs">
+                                        <h5 class="font-bold text-slate-900 mb-1">Hubungi Langsung</h5>
+                                        <p class="text-slate-700 font-mono font-bold">(0341) 335957</p>
+                                        <p class="text-[10px] text-slate-400 mt-1">Silakan hubungi pada jam operasional kerja.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Form & Call to Action -->
+                        <div class="bg-white border border-slate-100 p-8 rounded-[2.5rem] shadow-sm space-y-8 flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-950 mb-2">Butuh Bantuan Segera?</h3>
+                                <p class="text-slate-500 text-xs leading-relaxed mb-6">Silakan gunakan tombol konsultasi cepat di bawah ini untuk terhubung langsung dengan resepsionis klinik via WhatsApp.</p>
+                                
+                                <div class="space-y-4">
+                                    <a href="https://wa.me/62341335957" class="w-full flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white py-4 rounded-xl font-bold text-base transition shadow-md shadow-emerald-200">
+                                        <i class="fab fa-whatsapp"></i> Chat WhatsApp Resepsionis
+                                    </a>
+                                    <a href="tel:0341335957" class="w-full flex items-center justify-center gap-3 border border-slate-200 hover:bg-slate-50 text-slate-700 py-4 rounded-xl font-bold text-sm transition">
+                                        <i class="fas fa-phone"></i> Panggil Telepon Rumah Sakit
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Embedded Google Map -->
+                            <div class="rounded-2xl overflow-hidden h-64 border border-slate-100 relative shadow-sm">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.21334659918!2d112.6241267!3d-7.9767854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd628236f6cb383%3A0x6bfe7b165bf2eb74!2sJl.%20Bromo%20No.7A%2C%20Kauman%2C%20Kec.%20Klojen%2C%20Kota%20Malang%2C%20Jawa%20Timur%2065112!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" 
+                                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brandGreen-950 text-slate-400 py-16 border-t border-slate-900 mt-12 text-xs md:text-sm">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <div class="space-y-4 col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-brandGreen-600 text-white rounded-lg flex items-center justify-center text-base font-black">
+                            <img src="Logo Klinik.jfif"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-tight">Klinik Griya Bromo</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+                        Klinik Utama tingkat pertama di Kota Malang yang melayani pasien BPJS & Umum dengan integritas tinggi, bersahabat, dan profesional.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase text-xs mb-4">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('menu')" class="hover:text-white transition">Menu</button></li>
+                        <li><button onclick="navigateTo('layanan')" class="hover:text-white transition">Layanan (Klinik & Home Care)</button></li>
+                        <li><button onclick="navigateTo('prolanis')" class="hover:text-white transition">Prolanis</button></li>
+                        <li><button onclick="navigateTo('profil')" class="hover:text-white transition">Profil</button></li>
+                        <li><button onclick="navigateTo('registrasi')" class="hover:text-white transition">Alur Registrasi</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white uppercase text-xs mb-4">Kontak Kami</h4>
+                    <p class="text-xs leading-relaxed mb-2 text-slate-300">Jl. Bromo No.7 A, Kauman, Kec. Klojen, Kota Malang</p>
+                    <p class="font-mono text-brandGold-400">(0341) 335957</p>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row justify-between items-center text-slate-500 gap-4">
+                <p>@2026 Klinik Griya Bromo Malang. Hak Cipta Dilindungi.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-slate-300 transition">Facebook</a>
+                    <a href="#" class="hover:text-slate-300 transition">Instagram</https://www.instagram.com/klinikgriyabromo><a>
+                    <a href="#" class="hover:text-slate-300 transition">Youtube</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Notification Modal -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-[2rem] max-w-sm w-full shadow-2xl border border-slate-100 text-center space-y-4">
+            <div class="w-16 h-16 bg-emerald-100 text-brandGreen-600 rounded-full flex items-center justify-center text-3xl mx-auto">
+                <i class="fas fa-check-double"></i>
+            </div>
+            <h4 class="text-xl font-bold text-slate-950" id="modal-title">Berhasil</h4>
+            <p class="text-xs text-slate-500 leading-relaxed" id="modal-desc">Pendaftaran berhasil dikirim.</p>
+            <button onclick="closeModal()" class="w-full py-3 bg-brandGreen-700 hover:bg-brandGreen-800 text-white font-bold rounded-xl text-xs transition">Ok, Paham</button>
+        </div>
+    </div>
+
+    <!-- JavaScript Controllers for Navigation and Interactions -->
+    <script>
+        // Multi-page routing controller
+        function navigateTo(pageId) {
+            // Hide all views
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(p => {
+                p.classList.remove('active');
+            });
+
+            // Show current view
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update active navigation class
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+            });
+            const activeNavBtn = document.getElementById('btn-nav-' + pageId);
+            if (activeNavBtn) {
+                activeNavBtn.classList.add('active-nav');
+            }
+
+            // Scroll smoothly back to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Layanan Tab Switcher (BPJS vs Non-BPJS Home Care)
+        function switchlayananCategory(category) {
+            const bpjsTab = document.getElementById('tab-layanan-bpjs');
+            const nonBpjsTab = document.getElementById('tab-layanan-nonbpjs');
+            const bpjsContent = document.getElementById('layanan-bpjs-content');
+            const nonBpjsContent = document.getElementById('layanan-nonbpjs-content');
+
+            if (category === 'bpjs') {
+                bpjsTab.className = "px-6 py-2.5 rounded-xl text-xs font-bold transition-all focus:outline-none bg-white text-brandGreen-700 shadow-sm";
+                nonBpjsTab.className = "px-6 py-2.5 rounded-xl text-xs font-bold transition-all focus:outline-none text-slate-600 hover:text-slate-900";
+                bpjsContent.classList.remove('hidden');
+                nonBpjsContent.classList.add('hidden');
+            } else {
+                nonBpjsTab.className = "px-6 py-2.5 rounded-xl text-xs font-bold transition-all focus:outline-none bg-white text-brandBlue-700 shadow-sm";
+                bpjsTab.className = "px-6 py-2.5 rounded-xl text-xs font-bold transition-all focus:outline-none text-slate-600 hover:text-slate-900";
+                nonBpjsContent.classList.remove('hidden');
+                bpjsContent.classList.add('hidden');
+            }
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fas fa-times";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fas fa-bars";
+            }
+        }
+
+        // Home Care Specific Booking Handlers
+        function openHomeCareBooking(packageName) {
+            const formBox = document.getElementById('booking-form-box');
+            const selectedInput = document.getElementById('selected-package');
+            selectedInput.value = "Paket: " + packageName;
+            formBox.classList.remove('hidden');
+            formBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeHomeCareBooking() {
+            document.getElementById('booking-form-box').classList.add('hidden');
+        }
+
+        // Submissions handlers
+        function submitHomeCareForm(event) {
+            event.preventDefault();
+            const inputs = event.target.querySelectorAll('input, textarea');
+            const patientName = inputs[0].value;
+            const phone = inputs[1].value;
+            const packageSelected = inputs[2].value;
+            const address = inputs[3].value;
+
+            // Open custom success modal
+            showModal("Reservasi Sukses", `Pemesanan ${packageSelected} untuk pasien "${patientName}" telah kami catat. Staf klinik kami akan segera memverifikasi ketersediaan jadwal dokter melalui nomor ${phone}.`);
+            event.target.reset();
+            closeHomeCareBooking();
+        }
+
+        function submitPreRegForm(event) {
+            event.preventDefault();
+            const patientName = event.target.querySelector('input[type="text"]').value;
+            const selectOptions = event.target.querySelectorAll('select');
+            const patientType = selectOptions[0].value;
+            const targetPoli = selectOptions[1].value;
+            const visitDate = event.target.querySelector('input[type="date"]').value;
+
+            showModal("Pra-Registrasi Disimpan", `Terima kasih ${patientName}. Rencana kedatangan Anda di ${targetPoli} (${patientType}) pada tanggal ${visitDate} telah terdaftar di sistem lokal kami.`);
+            event.target.reset();
+        }
+
+        // Modal Utilities (Replacement for alerts)
+        function showModal(title, desc) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
